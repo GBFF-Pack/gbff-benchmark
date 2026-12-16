@@ -68,4 +68,4 @@ python orchestrator/run_benchmarks.py --quick --sets light --groups viruses
 
 ## Licence
 
-MIT
+Released under the MIT Licence. See [LICENSE](LICENSE) for details.
