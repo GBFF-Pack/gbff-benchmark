@@ -1,0 +1,5 @@
+requests>=2.31
+biopython>=1.84
+biotite>=1.0
+gb-io>=0.3
+matplotlib>=3.8

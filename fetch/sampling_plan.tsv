@@ -1,0 +1,42 @@
+# Stratified random sample for the LIGHT set (tests 1 and 3).
+# One line = one size bin. fetch_genomes.py --sample runs the Entrez query
+# (nuccore) with "min_bp:max_bp[SLEN]" appended, draws n records at random
+# (fixed --seed), keeps at most one record per species (taxid) across the
+# whole sample, and only RefSeq records whose title says "complete" (no
+# contigs, scaffolds, plasmids, partial or UNVERIFIED records). Nuclear
+# chromosomes are accepted by their NC_ accession, because current RefSeq
+# chromosome titles often end in "whole genome shotgun sequence".
+#
+# n below sums to 30 per group = 150 records. Use --per-group 20 for 100
+# (bins are scaled proportionally, every bin keeps at least 1).
+# If a bin's pool is too small, its shortfall moves to the next bin of the
+# same group (logged).
+group	bin	min_bp	max_bp	n	query
+viruses	V1_lt5kb	1000	5000	6	Viruses[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]
+viruses	V2_5-15kb	5000	15000	6	Viruses[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]
+viruses	V3_15-50kb	15000	50000	6	Viruses[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]
+viruses	V4_50-200kb	50000	200000	6	Viruses[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]
+viruses	V5_0.2-2.8Mb	200000	2800000	6	Viruses[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]
+bacteria	B1_lt0.6Mb	100000	600000	5	Bacteria[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]
+bacteria	B2_0.6-2Mb	600000	2000000	7	Bacteria[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]
+bacteria	B3_2-4Mb	2000000	4000000	7	Bacteria[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]
+bacteria	B4_4-7Mb	4000000	7000000	6	Bacteria[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]
+bacteria	B5_7-15Mb	7000000	15000000	5	Bacteria[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]
+fungi	F1_mito_lt100kb	10000	100000	4	Fungi[ORGN] AND srcdb_refseq[PROP] AND mitochondrion[FILT] AND CDS[FKEY] AND complete[TITL]
+fungi	F2_mito_ge100kb	100000	1000000	3	Fungi[ORGN] AND srcdb_refseq[PROP] AND mitochondrion[FILT] AND CDS[FKEY] AND complete[TITL]
+fungi	F3_chr_0.1-0.5Mb	100000	500000	6	Fungi[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]
+fungi	F4_chr_0.5-1.5Mb	500000	1500000	6	Fungi[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]
+fungi	F5_chr_1.5-4Mb	1500000	4000000	6	Fungi[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]
+fungi	F6_chr_4-15Mb	4000000	15000000	5	Fungi[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]
+plants	P1_plastome_lt120kb	10000	120000	4	(Viridiplantae[ORGN] OR Rhodophyta[ORGN]) AND srcdb_refseq[PROP] AND chloroplast[FILT] AND CDS[FKEY] AND complete[TITL]
+plants	P2_plastome_120-170kb	120000	170000	8	(Viridiplantae[ORGN] OR Rhodophyta[ORGN]) AND srcdb_refseq[PROP] AND chloroplast[FILT] AND CDS[FKEY] AND complete[TITL]
+plants	P3_plastome_gt170kb	170000	1000000	3	(Viridiplantae[ORGN] OR Rhodophyta[ORGN]) AND srcdb_refseq[PROP] AND chloroplast[FILT] AND CDS[FKEY] AND complete[TITL]
+plants	P4_mito	150000	3000000	5	(Viridiplantae[ORGN] OR Rhodophyta[ORGN]) AND srcdb_refseq[PROP] AND mitochondrion[FILT] AND CDS[FKEY] AND complete[TITL]
+plants	P5_chr_0.4-2Mb	400000	2000000	6	(Viridiplantae[ORGN] OR Rhodophyta[ORGN]) AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT] NOT chloroplast[FILT]
+plants	P6_chr_2-15Mb	2000000	15000000	4	(Viridiplantae[ORGN] OR Rhodophyta[ORGN]) AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT] NOT chloroplast[FILT]
+animals	A1_mito_lt16kb	10000	16000	5	Metazoa[ORGN] AND srcdb_refseq[PROP] AND mitochondrion[FILT] AND CDS[FKEY] AND complete[TITL]
+animals	A2_mito_16-17kb	16000	17000	5	Metazoa[ORGN] AND srcdb_refseq[PROP] AND mitochondrion[FILT] AND CDS[FKEY] AND complete[TITL]
+animals	A3_mito_gt17kb	17000	100000	5	Metazoa[ORGN] AND srcdb_refseq[PROP] AND mitochondrion[FILT] AND CDS[FKEY] AND complete[TITL]
+animals	A4_chr_0.3-3Mb	300000	3000000	5	Metazoa[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]
+animals	A5_chr_3-8Mb	3000000	8000000	5	Metazoa[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]
+animals	A6_chr_8-15Mb	8000000	15000000	5	Metazoa[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]

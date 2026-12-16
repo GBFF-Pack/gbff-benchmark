@@ -1,0 +1,286 @@
+{
+  "seed": 20261204,
+  "plan": "/home/jakub/benchmarking_test/fetch/sampling_plan.tsv",
+  "bins": [
+    {
+      "group": "viruses",
+      "bin": "V1_lt5kb",
+      "term": "(Viruses[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]) AND 1000:5000[SLEN]",
+      "pool": 6564,
+      "planned": 6,
+      "sampled": 6,
+      "rejected": {}
+    },
+    {
+      "group": "viruses",
+      "bin": "V2_5-15kb",
+      "term": "(Viruses[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]) AND 5000:15000[SLEN]",
+      "pool": 4262,
+      "planned": 6,
+      "sampled": 6,
+      "rejected": {}
+    },
+    {
+      "group": "viruses",
+      "bin": "V3_15-50kb",
+      "term": "(Viruses[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]) AND 15000:50000[SLEN]",
+      "pool": 3144,
+      "planned": 6,
+      "sampled": 6,
+      "rejected": {}
+    },
+    {
+      "group": "viruses",
+      "bin": "V4_50-200kb",
+      "term": "(Viruses[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]) AND 50000:200000[SLEN]",
+      "pool": 2932,
+      "planned": 6,
+      "sampled": 6,
+      "rejected": {}
+    },
+    {
+      "group": "viruses",
+      "bin": "V5_0.2-2.8Mb",
+      "term": "(Viruses[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]) AND 200000:2800000[SLEN]",
+      "pool": 255,
+      "planned": 6,
+      "sampled": 6,
+      "rejected": {}
+    },
+    {
+      "group": "bacteria",
+      "bin": "B1_lt0.6Mb",
+      "term": "(Bacteria[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]) AND 100000:600000[SLEN]",
+      "pool": 23680,
+      "planned": 5,
+      "sampled": 5,
+      "rejected": {
+        "title": 81,
+        "species_already_sampled": 1
+      }
+    },
+    {
+      "group": "bacteria",
+      "bin": "B2_0.6-2Mb",
+      "term": "(Bacteria[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]) AND 600000:2000000[SLEN]",
+      "pool": 8904,
+      "planned": 7,
+      "sampled": 7,
+      "rejected": {
+        "title": 1
+      }
+    },
+    {
+      "group": "bacteria",
+      "bin": "B3_2-4Mb",
+      "term": "(Bacteria[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]) AND 2000000:4000000[SLEN]",
+      "pool": 22084,
+      "planned": 7,
+      "sampled": 7,
+      "rejected": {
+        "species_already_sampled": 3
+      }
+    },
+    {
+      "group": "bacteria",
+      "bin": "B4_4-7Mb",
+      "term": "(Bacteria[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]) AND 4000000:7000000[SLEN]",
+      "pool": 28240,
+      "planned": 6,
+      "sampled": 6,
+      "rejected": {}
+    },
+    {
+      "group": "bacteria",
+      "bin": "B5_7-15Mb",
+      "term": "(Bacteria[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND complete[TITL]) AND 7000000:15000000[SLEN]",
+      "pool": 2789,
+      "planned": 5,
+      "sampled": 5,
+      "rejected": {}
+    },
+    {
+      "group": "fungi",
+      "bin": "F1_mito_lt100kb",
+      "term": "(Fungi[ORGN] AND srcdb_refseq[PROP] AND mitochondrion[FILT] AND CDS[FKEY] AND complete[TITL]) AND 10000:100000[SLEN]",
+      "pool": 633,
+      "planned": 4,
+      "sampled": 4,
+      "rejected": {}
+    },
+    {
+      "group": "fungi",
+      "bin": "F2_mito_ge100kb",
+      "term": "(Fungi[ORGN] AND srcdb_refseq[PROP] AND mitochondrion[FILT] AND CDS[FKEY] AND complete[TITL]) AND 100000:1000000[SLEN]",
+      "pool": 128,
+      "planned": 3,
+      "sampled": 3,
+      "rejected": {
+        "accession_type": 1
+      }
+    },
+    {
+      "group": "fungi",
+      "bin": "F3_chr_0.1-0.5Mb",
+      "term": "(Fungi[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]) AND 100000:500000[SLEN]",
+      "pool": 7322,
+      "planned": 6,
+      "sampled": 6,
+      "rejected": {
+        "accession_type": 560,
+        "species_already_sampled": 4
+      }
+    },
+    {
+      "group": "fungi",
+      "bin": "F4_chr_0.5-1.5Mb",
+      "term": "(Fungi[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]) AND 500000:1500000[SLEN]",
+      "pool": 3107,
+      "planned": 6,
+      "sampled": 6,
+      "rejected": {
+        "accession_type": 34
+      }
+    },
+    {
+      "group": "fungi",
+      "bin": "F5_chr_1.5-4Mb",
+      "term": "(Fungi[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]) AND 1500000:4000000[SLEN]",
+      "pool": 1745,
+      "planned": 6,
+      "sampled": 6,
+      "rejected": {
+        "accession_type": 13,
+        "species_already_sampled": 2
+      }
+    },
+    {
+      "group": "fungi",
+      "bin": "F6_chr_4-15Mb",
+      "term": "(Fungi[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]) AND 4000000:15000000[SLEN]",
+      "pool": 790,
+      "planned": 5,
+      "sampled": 5,
+      "rejected": {
+        "accession_type": 6
+      }
+    },
+    {
+      "group": "plants",
+      "bin": "P1_plastome_lt120kb",
+      "term": "((Viridiplantae[ORGN] OR Rhodophyta[ORGN]) AND srcdb_refseq[PROP] AND chloroplast[FILT] AND CDS[FKEY] AND complete[TITL]) AND 10000:120000[SLEN]",
+      "pool": 289,
+      "planned": 4,
+      "sampled": 4,
+      "rejected": {}
+    },
+    {
+      "group": "plants",
+      "bin": "P2_plastome_120-170kb",
+      "term": "((Viridiplantae[ORGN] OR Rhodophyta[ORGN]) AND srcdb_refseq[PROP] AND chloroplast[FILT] AND CDS[FKEY] AND complete[TITL]) AND 120000:170000[SLEN]",
+      "pool": 12265,
+      "planned": 8,
+      "sampled": 8,
+      "rejected": {}
+    },
+    {
+      "group": "plants",
+      "bin": "P3_plastome_gt170kb",
+      "term": "((Viridiplantae[ORGN] OR Rhodophyta[ORGN]) AND srcdb_refseq[PROP] AND chloroplast[FILT] AND CDS[FKEY] AND complete[TITL]) AND 170000:1000000[SLEN]",
+      "pool": 561,
+      "planned": 3,
+      "sampled": 3,
+      "rejected": {}
+    },
+    {
+      "group": "plants",
+      "bin": "P4_mito",
+      "term": "((Viridiplantae[ORGN] OR Rhodophyta[ORGN]) AND srcdb_refseq[PROP] AND mitochondrion[FILT] AND CDS[FKEY] AND complete[TITL]) AND 150000:3000000[SLEN]",
+      "pool": 508,
+      "planned": 5,
+      "sampled": 5,
+      "rejected": {}
+    },
+    {
+      "group": "plants",
+      "bin": "P5_chr_0.4-2Mb",
+      "term": "((Viridiplantae[ORGN] OR Rhodophyta[ORGN]) AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT] NOT chloroplast[FILT]) AND 400000:2000000[SLEN]",
+      "pool": 86,
+      "planned": 6,
+      "sampled": 6,
+      "rejected": {
+        "species_already_sampled": 12,
+        "accession_type": 5
+      }
+    },
+    {
+      "group": "plants",
+      "bin": "P6_chr_2-15Mb",
+      "term": "((Viridiplantae[ORGN] OR Rhodophyta[ORGN]) AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT] NOT chloroplast[FILT]) AND 2000000:15000000[SLEN]",
+      "pool": 146,
+      "planned": 4,
+      "sampled": 4,
+      "rejected": {
+        "species_already_sampled": 3
+      }
+    },
+    {
+      "group": "animals",
+      "bin": "A1_mito_lt16kb",
+      "term": "(Metazoa[ORGN] AND srcdb_refseq[PROP] AND mitochondrion[FILT] AND CDS[FKEY] AND complete[TITL]) AND 10000:16000[SLEN]",
+      "pool": 5799,
+      "planned": 5,
+      "sampled": 5,
+      "rejected": {}
+    },
+    {
+      "group": "animals",
+      "bin": "A2_mito_16-17kb",
+      "term": "(Metazoa[ORGN] AND srcdb_refseq[PROP] AND mitochondrion[FILT] AND CDS[FKEY] AND complete[TITL]) AND 16000:17000[SLEN]",
+      "pool": 7836,
+      "planned": 5,
+      "sampled": 5,
+      "rejected": {}
+    },
+    {
+      "group": "animals",
+      "bin": "A3_mito_gt17kb",
+      "term": "(Metazoa[ORGN] AND srcdb_refseq[PROP] AND mitochondrion[FILT] AND CDS[FKEY] AND complete[TITL]) AND 17000:100000[SLEN]",
+      "pool": 2371,
+      "planned": 5,
+      "sampled": 5,
+      "rejected": {}
+    },
+    {
+      "group": "animals",
+      "bin": "A4_chr_0.3-3Mb",
+      "term": "(Metazoa[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]) AND 300000:3000000[SLEN]",
+      "pool": 3288,
+      "planned": 5,
+      "sampled": 5,
+      "rejected": {
+        "accession_type": 14
+      }
+    },
+    {
+      "group": "animals",
+      "bin": "A5_chr_3-8Mb",
+      "term": "(Metazoa[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]) AND 3000000:8000000[SLEN]",
+      "pool": 1660,
+      "planned": 5,
+      "sampled": 5,
+      "rejected": {
+        "accession_type": 1
+      }
+    },
+    {
+      "group": "animals",
+      "bin": "A6_chr_8-15Mb",
+      "term": "(Metazoa[ORGN] AND srcdb_refseq[PROP] AND biomol_genomic[PROP] AND CDS[FKEY] AND chromosome[TITL] NOT mitochondrion[FILT]) AND 8000000:15000000[SLEN]",
+      "pool": 2473,
+      "planned": 5,
+      "sampled": 5,
+      "rejected": {}
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Benchmark dataset -- one GenBank record (one sequence) per line.
+# Accessions are given WITHOUT a version: NCBI returns the current version,
+# and fetch_genomes.py records the exact ACCESSION.VERSION, length and MD5 in
+# data/manifest.tsv, which is what the thesis should cite (reproducibility).
+#
+# The LIGHT set used in the thesis is drawn at random (sampling_plan.tsv,
+# fetch_genomes.py --sample). The light rows below are optional hand-picked
+# anchors; the heavy rows are the heavy set (fetch with --set heavy).
+#
+# set   : light = tests 1 (extract) and 3 (json); heavy = test 2 (parse only)
+# tier  : size class of the record (S1 <50 kb, S2 50-500 kb, S3 0.5-5 Mb, S4 5-35 Mb, S5 >35 Mb)
+# expect: word that must appear in the record's ORGANISM line (sanity check against typos)
+set	group	tier	accession	expect	approx_bp	why
+light	viruses	S1	NC_001422	phiX174	5386	smallest classic genome; overlapping genes
+light	viruses	S1	NC_001802	immunodeficiency	9181	HIV-1; gag-pol ribosomal frameshift join(), mat_peptide features
+light	viruses	S1	NC_045512	coronavirus 2	29903	ORF1ab frameshift join(), dense mat_peptide annotation
+light	viruses	S1	NC_001416	lambda	48502	phage lambda; compact, many small CDS
+light	viruses	S2	NC_001806	herpesvirus	152222	HSV-1; complement(join()) spliced genes, terminal repeats
+light	viruses	S2	NC_006273	herpesvirus	235646	HCMV; largest common human virus record
+light	bacteria	S3	NC_000912	pneumoniae	816394	Mycoplasma pneumoniae; minimal free-living genome
+light	bacteria	S3	NC_000907	influenzae	1830138	Haemophilus influenzae Rd; first sequenced bacterium
+light	bacteria	S3	NC_000964	subtilis	4215606	Bacillus subtilis 168; Gram-positive model
+light	bacteria	S3	NC_000913	coli	4641652	E. coli K-12 MG1655; the reference bacterial annotation
+light	bacteria	S4	NC_002516	aeruginosa	6264404	Pseudomonas aeruginosa PAO1; large, GC-rich
+light	bacteria	S4	NC_003888	coelicolor	8667507	Streptomyces coelicolor; one of the largest bacterial chromosomes
+light	fungi	S2	NC_001224	cerevisiae	85779	yeast mitochondrion; introns, intronic ORFs
+light	fungi	S2	NC_001133	cerevisiae	230218	S. cerevisiae chr I; smallest yeast chromosome
+light	fungi	S3	NC_001144	cerevisiae	1078177	S. cerevisiae chr XII; rDNA locus, many RNA features
+light	fungi	S3	NC_001136	cerevisiae	1531933	S. cerevisiae chr IV; largest yeast chromosome
+light	fungi	S4	NC_003424	pombe	5579133	S. pombe chr I; intron-rich fungal chromosome
+light	plants	S2	NC_001320	sativa	134525	rice plastome; inverted repeats
+light	plants	S2	NC_000932	thaliana	154478	Arabidopsis plastome; trans-spliced rps12, origin-spanning features
+light	plants	S2	NC_037304	thaliana	367808	Arabidopsis mitochondrion; trans-splicing, low gene density
+light	plants	S4	NC_003075	thaliana	18585056	Arabidopsis chr 4; multi-exon join() mRNA/CDS, alternative transcripts
+light	animals	S1	NC_012920	sapiens	16569	human mitochondrion (rCRS); tRNA-dense, overlapping genes
+light	animals	S3	NC_004353	melanogaster	1348131	Drosophila chr 4 (dot chromosome)
+light	animals	S4	NC_003281	elegans	13783801	C. elegans chr III; operons + spliced genes
+heavy	animals	S4	NC_004354	melanogaster	23542271	Drosophila chr X; heavy-test small point
+heavy	plants	S4	NC_003070	thaliana	30427671	Arabidopsis chr 1; heavy-test middle point
+heavy	animals	S5	NC_000023	sapiens	156040895	human chr X (GRCh38); heavy-test main record

@@ -1,0 +1,48 @@
+{
+  "started": "2026-12-04T21:00:16",
+  "host": "ryzen",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 24,
+  "python": "3.12.3",
+  "args": {
+    "manifest": "/home/jakub/benchmarking_test/data/manifest.tsv",
+    "files": null,
+    "files_set": "light",
+    "sets": [
+      "heavy",
+      "light"
+    ],
+    "groups": null,
+    "tools": "gbff_toolbox,biopython,biotite,gb_io,bioperl,biojava",
+    "baseline": "biopython",
+    "tasks_light": "extract,json",
+    "tasks_heavy": "parse",
+    "light_runs": 30,
+    "light_warmup": 3,
+    "light_max_seconds": 120,
+    "heavy_runs": 10,
+    "heavy_warmup": 1,
+    "heavy_max_seconds": 1800,
+    "min_runs": 3,
+    "rounds": 3,
+    "timeout": 14400,
+    "mem_limit_gb": null,
+    "java_xmx": "16g",
+    "python": "/home/jakub/benchmarking_test/.venv/bin/python",
+    "outdir": null,
+    "keep_outputs": false,
+    "shuffle": true,
+    "quick": false
+  },
+  "tools": [
+    "biopython",
+    "gbff_toolbox",
+    "biotite",
+    "gb_io",
+    "bioperl",
+    "biojava"
+  ],
+  "cpu_model": "AMD Ryzen Threadripper 2920X 12-Core Processor",
+  "mem_total_kb": 65731320
+}

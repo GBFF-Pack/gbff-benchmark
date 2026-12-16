@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.wheels/
+
+# Secrets
+.env
+
+# Downloaded records (re-download with fetch/, check against data/manifest.tsv)
+data/genomes/
+data/checksums/
+
+# Build outputs
+tools/java/target/
+
+# Temporary outputs of the harnesses
+_out_*/
+_bench_out_*/
+
+# Results: keep only the runs used for the published results
+results/*
+!results/20261204_210015/
+!results/20261206_203700/
+
+# System and editor files
+.DS_Store
+.idea/
+.vscode/
+nohup.out
+*.log
