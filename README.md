@@ -1,5 +1,7 @@
 # GBFF parser benchmark
 
+[![DOI](https://zenodo.org/badge/github/1499692421.svg)](https://doi.org/10.5281/zenodo.25533777)
+
 Benchmark of gbff-toolbox against Biopython, Biotite, gb-io.py, BioPerl and
 BioJava: sequence extraction and JSON export on 145 RefSeq records, and
 parsing of three large chromosomes.
